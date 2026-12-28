@@ -3,7 +3,7 @@
   "displayName": "TestForge",
   "description": "Generates pytest tests with a local Ollama model, then proves they work: each one must pass, add coverage and catch planted bugs.",
   "version": "0.3.0",
-  "publisher": "testforge-dev",
+  "publisher": "NovrelyaClara",
   "license": "MIT",
   "icon": "assets/icon.png",
   "galleryBanner": {
@@ -273,5 +273,9 @@
     "esbuild": "^0.28.2",
     "ovsx": "^1.5.0",
     "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/novrelyaclara/testforge.git"
   }
 }
