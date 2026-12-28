@@ -6,10 +6,6 @@ A local AI model writes the tests. TestForge runs them on a copy of your project
 
 Everything runs on your computer with [Ollama](https://ollama.com). There are no accounts, API keys or fees.
 
-> **[SCREENSHOT PLACEHOLDER 1: CodeLens above untested functions, with the TestForge sidebar open]**
-
-> **[SCREENSHOT PLACEHOLDER 2: Review tab with the generated tests, coverage and planted bugs]**
-
 ## Why planted bugs?
 
 A test can run every line of a function and still check nothing. This one reaches 100% coverage of `apply_tax`, and would pass if the rate were wrong:
