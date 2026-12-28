@@ -1,0 +1,10 @@
+**
+!package.json
+!README.md
+!LICENSE
+!CHANGELOG.md
+!SECURITY.md
+!assets/icon.png
+!media/**
+!python/*.py
+!dist/extension.js

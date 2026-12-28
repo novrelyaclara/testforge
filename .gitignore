@@ -1,0 +1,7 @@
+node_modules/
+dist/
+external/
+.venv/
+__pycache__/
+*.vsix
+.coverage
