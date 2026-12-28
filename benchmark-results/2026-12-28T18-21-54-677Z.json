@@ -1,0 +1,575 @@
+{
+  "created": "2026-12-28T18:21:54.677Z",
+  "machine": {
+    "platform": "Linux 6.8.0-1073-azure",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 2,
+    "memoryGb": 8
+  },
+  "settings": {
+    "testTimeoutMs": 30000,
+    "maxMutants": 40,
+    "concurrency": 2,
+    "memoryMb": 4096,
+    "minimumMutationScore": 70,
+    "sandboxExclude": []
+  },
+  "summary": {
+    "source": "Ollama · qwen2.5-coder:3b",
+    "project": "sample_project",
+    "python": "3.14.2",
+    "functions": 6,
+    "unanswered": 0,
+    "verified": 1,
+    "weak": 1,
+    "failed": 4,
+    "rejectedBeforeRunning": 0,
+    "keptTests": 9,
+    "firstDraftTests": 37,
+    "firstDraftPassRate": 35.1,
+    "repaired": 5,
+    "coverageBefore": 37.3,
+    "coverageAfter": 66.7,
+    "validMutants": 17,
+    "killedMutants": 13,
+    "timedOutMutants": 0,
+    "invalidMutants": 0,
+    "mutationScore": 76.5,
+    "averageGenerationMs": 191316,
+    "averageVerificationMs": 2264
+  },
+  "results": [
+    {
+      "verdict": "failed",
+      "reasons": [
+        "The tests do not pass on the original code.",
+        "1 test(s) failed."
+      ],
+      "coverage": null,
+      "mutation": null,
+      "dropped": [
+        {
+          "name": "test_remove",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 0,
+        "total": 5
+      },
+      "file": "shopkit/inventory.py",
+      "qualname": "Inventory.remove",
+      "functionHash": "9d582a76c831f303",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_inventory_inventory_remove.py",
+      "code": "import pytest\nfrom shopkit.inventory import Inventory\nfrom shopkit.inventory import OutOfStock\n\n@pytest.fixture\ndef inventory():\n    return Inventory()\n\n@pytest.mark.parametrize('sku, quantity, expected', [\n    ('A', 5, 0),\n    ('A', 4, 4),\n    ('A', 6, 5),\n    ('A', 10, 5),\n    ('A', -1, ValueError),\n])\ndef test_remove(inventory, sku, quantity, expected):\n    if isinstance(expected, Exception):\n        with pytest.raises(expected):\n            inventory.remove(sku, quantity)\n    else:\n        assert inventory.remove(sku, quantity) == expected\n",
+      "tests": [
+        "test_remove"
+      ],
+      "log": "Static checks passed: 1 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_remove[A-5-0] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 5, have 0\n______________________________ test_remove[A-4-4] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 4, have 0\n______________________________ test_remove[A-6-5] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 6, have 0\n_____________________________ test_remove[A-10-5] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 10, have 0\n_________________________ test_remove[A--1-ValueError] _________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\nE   AssertionError: assert 1 == <class 'ValueError'>\nE    +  where 1 = remove('A', -1)\nE    +    where remove = <shopkit.inventory.Inventory object at 0x771c562e7bb0>.remove\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-5-0] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-4-4] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-6-5] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-10-5] - shopki...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A--1-ValueError]\n5 failed in 0.05s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 1 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_remove[A-5-0] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 5, have 0\n______________________________ test_remove[A-4-4] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 4, have 0\n______________________________ test_remove[A-6-5] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 6, have 0\n_____________________________ test_remove[A-10-5] ______________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: A: wanted 10, have 0\n_________________________ test_remove[A--1-ValueError] _________________________\ntests/test_inventory_inventory_remove.py:21: in test_remove\n    assert inventory.remove(sku, quantity) == expected\nE   AssertionError: assert 1 == <class 'ValueError'>\nE    +  where 1 = remove('A', -1)\nE    +    where remove = <shopkit.inventory.Inventory object at 0x7ef9758fbbb0>.remove\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-5-0] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-4-4] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-6-5] - shopkit...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A-10-5] - shopki...\nFAILED tests/test_inventory_inventory_remove.py::test_remove[A--1-ValueError]\n5 failed in 0.04s\n\nThe test file was rejected before running:\n- no usable test is left",
+      "generationMs": 179332,
+      "verificationMs": 1357
+    },
+    {
+      "verdict": "failed",
+      "reasons": [
+        "The tests do not pass on the original code.",
+        "1 test(s) failed."
+      ],
+      "coverage": null,
+      "mutation": null,
+      "dropped": [
+        {
+          "name": "test_needs_reorder",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 4,
+        "total": 8
+      },
+      "file": "shopkit/inventory.py",
+      "qualname": "Inventory.needs_reorder",
+      "functionHash": "19c17c48185fa6cb",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_inventory_inventory_needs_reorder.py",
+      "code": "import pytest\nfrom shopkit.inventory import Inventory\n\n@pytest.fixture\ndef inventory():\n    return Inventory()\n\n@pytest.mark.parametrize('sku, stock_level, expected', [\n    ('A', 5, True),\n    ('A', 4, False),\n    ('A', 6, False),\n    ('B', 0, False),\n    ('C', 10, False),\n    ('D', 3, False),\n    ('D', 2, False),\n    ('D', 4, True),\n])\ndef test_needs_reorder(inventory, sku, stock_level, expected):\n    inventory._stock[sku] = stock_level\n    assert inventory.needs_reorder(sku) == expected\n",
+      "tests": [
+        "test_needs_reorder"
+      ],
+      "log": "Static checks passed: 1 test(s).\n\nOriginal code, run 1:\n.F.F.FF.                                                                 [100%]\n=================================== FAILURES ===================================\n________________________ test_needs_reorder[A-4-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('A')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x756fdd13fb10>.needs_reorder\n________________________ test_needs_reorder[B-0-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('B')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x756fdce96d70>.needs_reorder\n________________________ test_needs_reorder[D-3-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('D')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x756fdce632f0>.needs_reorder\n________________________ test_needs_reorder[D-2-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('D')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x756fdcf38270>.needs_reorder\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[A-4-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[B-0-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[D-3-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[D-2-False]\n4 failed, 4 passed in 0.04s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 1 test(s).\n\nOriginal code, run 1:\n.F.F.FF.                                                                 [100%]\n=================================== FAILURES ===================================\n________________________ test_needs_reorder[A-4-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('A')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x7f8fd5effb10>.needs_reorder\n________________________ test_needs_reorder[B-0-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('B')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x7f8fd5f4ed70>.needs_reorder\n________________________ test_needs_reorder[D-3-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('D')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x7f8fd5f1b2f0>.needs_reorder\n________________________ test_needs_reorder[D-2-False] _________________________\ntests/test_inventory_inventory_needs_reorder.py:20: in test_needs_reorder\n    assert inventory.needs_reorder(sku) == expected\nE   AssertionError: assert True == False\nE    +  where True = needs_reorder('D')\nE    +    where needs_reorder = <shopkit.inventory.Inventory object at 0x7f8fd5df4270>.needs_reorder\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[A-4-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[B-0-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[D-3-False]\nFAILED tests/test_inventory_inventory_needs_reorder.py::test_needs_reorder[D-2-False]\n4 failed, 4 passed in 0.04s\n\nThe test file was rejected before running:\n- no usable test is left",
+      "generationMs": 166065,
+      "verificationMs": 1151
+    },
+    {
+      "verdict": "verified",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 87.5%.",
+        "10 of 12 planted bugs were caught (83.3%).",
+        "2 survived. Some may behave the same as the original, so check them before adding tests.",
+        "5 test(s) were removed: test_negative_quantity (failed on the original code), test_quantity_between_11_and_49 (failed on the original code), test_quantity_between_51_and_99 (failed on the original code), test_quantity_exactly_100 (failed on the original code), test_quantity_greater_than_100 (failed on the original code)."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 87.5,
+        "newlyCovered": [
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "stillMissing": [
+          16
+        ],
+        "fileLines": [
+          3,
+          5,
+          8,
+          13,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25
+        ]
+      },
+      "mutation": {
+        "generated": 12,
+        "notSelected": 0,
+        "killed": 10,
+        "survived": 2,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 12,
+        "score": 83.3,
+        "mutants": [
+          {
+            "operator": "comparison",
+            "description": "< → <=",
+            "line": 15,
+            "original": "if quantity < 0:",
+            "mutated": "if quantity <= 0:",
+            "id": 1,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 483.4098099999828
+          },
+          {
+            "operator": "boundary",
+            "description": "0 → 1",
+            "line": 15,
+            "original": "if quantity < 0:",
+            "mutated": "if quantity < 1:",
+            "id": 2,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 483.85404900007416
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 17,
+            "original": "total = quantity * unit_price",
+            "mutated": "total = quantity / unit_price",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_quantity_less_than_10",
+            "detail": "assert 0.9 == 90.0\n +  where 0.9 = bulk_discount(9, 10)",
+            "durationMs": 704.7874629999278
+          },
+          {
+            "operator": "comparison",
+            "description": ">= → >",
+            "line": 18,
+            "original": "if quantity >= 50:",
+            "mutated": "if quantity > 50:",
+            "id": 4,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_50",
+            "detail": "assert 450.0 == 400.0\n +  where 450.0 = bulk_discount(50, 10)",
+            "durationMs": 651.7317930000136
+          },
+          {
+            "operator": "boundary",
+            "description": "50 → 51",
+            "line": 18,
+            "original": "if quantity >= 50:",
+            "mutated": "if quantity >= 51:",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_50",
+            "detail": "assert 450.0 == 400.0\n +  where 450.0 = bulk_discount(50, 10)",
+            "durationMs": 689.1134330000496
+          },
+          {
+            "operator": "return",
+            "description": "round(total * 0.8, 2) → None",
+            "line": 19,
+            "original": "return round(total * 0.8, 2)",
+            "mutated": "return None",
+            "id": 6,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_50",
+            "detail": "assert None == 400.0\n +  where None = bulk_discount(50, 10)",
+            "durationMs": 641.929557000054
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 19,
+            "original": "return round(total * 0.8, 2)",
+            "mutated": "return round(total / 0.8, 2)",
+            "id": 7,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_50",
+            "detail": "assert 625.0 == 400.0\n +  where 625.0 = bulk_discount(50, 10)",
+            "durationMs": 562.6180959999328
+          },
+          {
+            "operator": "comparison",
+            "description": ">= → >",
+            "line": 20,
+            "original": "if quantity >= 10:",
+            "mutated": "if quantity > 10:",
+            "id": 8,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_10",
+            "detail": "assert 100 == 90.0\n +  where 100 = bulk_discount(10, 10)",
+            "durationMs": 598.6806839999044
+          },
+          {
+            "operator": "boundary",
+            "description": "10 → 11",
+            "line": 20,
+            "original": "if quantity >= 10:",
+            "mutated": "if quantity >= 11:",
+            "id": 9,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_10",
+            "detail": "assert 100 == 90.0\n +  where 100 = bulk_discount(10, 10)",
+            "durationMs": 524.2870670000557
+          },
+          {
+            "operator": "return",
+            "description": "round(total * 0.9, 2) → None",
+            "line": 21,
+            "original": "return round(total * 0.9, 2)",
+            "mutated": "return None",
+            "id": 10,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_10",
+            "detail": "assert None == 90.0\n +  where None = bulk_discount(10, 10)",
+            "durationMs": 540.2554039999377
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 21,
+            "original": "return round(total * 0.9, 2)",
+            "mutated": "return round(total / 0.9, 2)",
+            "id": 11,
+            "status": "killed",
+            "killedBy": "test_quantity_exactly_10",
+            "detail": "assert 111.11 == 90.0\n +  where 111.11 = bulk_discount(10, 10)",
+            "durationMs": 541.4550279999385
+          },
+          {
+            "operator": "return",
+            "description": "round(total, 2) → None",
+            "line": 22,
+            "original": "return round(total, 2)",
+            "mutated": "return None",
+            "id": 12,
+            "status": "killed",
+            "killedBy": "test_quantity_less_than_10",
+            "detail": "assert None == 90.0\n +  where None = bulk_discount(9, 10)",
+            "durationMs": 543.6979160000337
+          }
+        ]
+      },
+      "dropped": [
+        {
+          "name": "test_negative_quantity",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_quantity_between_11_and_49",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_quantity_between_51_and_99",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_quantity_exactly_100",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_quantity_greater_than_100",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 3,
+        "total": 8
+      },
+      "file": "shopkit/pricing.py",
+      "qualname": "bulk_discount",
+      "functionHash": "46f0752d2ceb3357",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_pricing_bulk_discount.py",
+      "code": "import pytest\nfrom shopkit.pricing import bulk_discount\n\n\ndef test_quantity_less_than_10():\n    assert bulk_discount(9, 10) == 90.0\n\n\ndef test_quantity_exactly_10():\n    assert bulk_discount(10, 10) == 90.0\n\n\ndef test_quantity_exactly_50():\n    assert bulk_discount(50, 10) == 400.0\n",
+      "tests": [
+        "test_quantity_less_than_10",
+        "test_quantity_exactly_10",
+        "test_quantity_exactly_50"
+      ],
+      "log": "Static checks passed: 8 test(s).\n\nOriginal code, run 1:\nF..F.FFF                                                                 [100%]\n=================================== FAILURES ===================================\n____________________________ test_negative_quantity ____________________________\ntests/test_pricing_bulk_discount.py:6: in test_negative_quantity\n    assert bulk_discount(-1, 10) == 0.0\n           ^^^^^^^^^^^^^^^^^^^^^\nshopkit/pricing.py:16: in bulk_discount\n    raise ValueError(\"quantity cannot be negative\")\nE   ValueError: quantity cannot be negative\n_______________________ test_quantity_between_11_and_49 ________________________\ntests/test_pricing_bulk_discount.py:21: in test_quantity_between_11_and_49\n    assert bulk_discount(49, 10) == 490.0\nE   assert 441.0 == 490.0\nE    +  where 441.0 = bulk_discount(49, 10)\n_______________________ test_quantity_between_51_and_99 ________________________\ntests/test_pricing_bulk_discount.py:29: in test_quantity_between_51_and_99\n    assert bulk_discount(51, 10) == 409.0\nE   assert 408.0 == 409.0\nE    +  where 408.0 = bulk_discount(51, 10)\n__________________________ test_quantity_exactly_100 ___________________________\ntests/test_pricing_bulk_discount.py:34: in test_quantity_exactly_100\n    assert bulk_discount(100, 10) == 900.0\nE   assert 800.0 == 900.0\nE    +  where 800.0 = bulk_discount(100, 10)\n________________________ test_quantity_greater_than_100 ________________________\ntests/test_pricing_bulk_discount.py:38: in test_quantity_greater_than_100\n    assert bulk_discount(101, 10) == 909.0\nE   assert 808.0 == 909.0\nE    +  where 808.0 = bulk_discount(101, 10)\n=========================== short test summary info ============================\nFAILED tests/test_pricing_bulk_discount.py::test_negative_quantity - ValueErr...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_between_11_and_49\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_between_51_and_99\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_exactly_100 - asser...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_greater_than_100 - ...\n5 failed, 3 passed in 0.04s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 8 test(s).\n\nOriginal code, run 1:\nF..F.FFF                                                                 [100%]\n=================================== FAILURES ===================================\n____________________________ test_negative_quantity ____________________________\ntests/test_pricing_bulk_discount.py:6: in test_negative_quantity\n    assert bulk_discount(-1, 10) == 0.0\n           ^^^^^^^^^^^^^^^^^^^^^\nshopkit/pricing.py:16: in bulk_discount\n    raise ValueError(\"quantity cannot be negative\")\nE   ValueError: quantity cannot be negative\n_______________________ test_quantity_between_11_and_49 ________________________\ntests/test_pricing_bulk_discount.py:19: in test_quantity_between_11_and_49\n    assert bulk_discount(49, 10) == 490.0\nE   assert 441.0 == 490.0\nE    +  where 441.0 = bulk_discount(49, 10)\n_______________________ test_quantity_between_51_and_99 ________________________\ntests/test_pricing_bulk_discount.py:27: in test_quantity_between_51_and_99\n    assert bulk_discount(51, 10) == 409.0\nE   assert 408.0 == 409.0\nE    +  where 408.0 = bulk_discount(51, 10)\n__________________________ test_quantity_exactly_100 ___________________________\ntests/test_pricing_bulk_discount.py:32: in test_quantity_exactly_100\n    assert bulk_discount(100, 10) == 900.0\nE   assert 800.0 == 900.0\nE    +  where 800.0 = bulk_discount(100, 10)\n________________________ test_quantity_greater_than_100 ________________________\ntests/test_pricing_bulk_discount.py:36: in test_quantity_greater_than_100\n    assert bulk_discount(101, 10) == 909.0\nE   assert 808.0 == 909.0\nE    +  where 808.0 = bulk_discount(101, 10)\n=========================== short test summary info ============================\nFAILED tests/test_pricing_bulk_discount.py::test_negative_quantity - ValueErr...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_between_11_and_49\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_between_51_and_99\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_exactly_100 - asser...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_greater_than_100 - ...\n5 failed, 3 passed in 0.04s\n\nStatic checks passed: 3 test(s).\n\nOriginal code, run 1:\n...                                                                      [100%]\n3 passed in 0.01s\n\nOriginal code, run 2 (different hash seed):\n...                                                                      [100%]\n3 passed in 0.01s",
+      "generationMs": 240548,
+      "verificationMs": 5734
+    },
+    {
+      "verdict": "failed",
+      "reasons": [
+        "The tests do not pass on the original code.",
+        "5 test(s) failed."
+      ],
+      "coverage": null,
+      "mutation": null,
+      "dropped": [
+        {
+          "name": "test_free_shipping_thresholds",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_base_fee_weight_fee",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_express_shipping",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_weight_fee_per_kg",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_rounding",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 0,
+        "total": 5
+      },
+      "file": "shopkit/pricing.py",
+      "qualname": "shipping_cost",
+      "functionHash": "2b73094a8d61d61c",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_pricing_shipping_cost.py",
+      "code": "import pytest\nfrom shopkit.pricing import shipping_cost\nFREE_SHIPPING_THRESHOLD = 50.0\n\ndef test_free_shipping_thresholds():\n    assert shipping_cost(49.99, 1.0) == 4.0\n    assert shipping_cost(50.0, 1.0) == 0.0\n    assert shipping_cost(50.01, 1.0) == 0.0\n\ndef test_base_fee_weight_fee():\n    assert shipping_cost(49.99, 1.0) == 4.0\n    assert shipping_cost(50.0, 1.0) == 5.5\n    assert shipping_cost(50.01, 1.0) == 5.5\n\ndef test_express_shipping():\n    assert shipping_cost(49.99, 1.0, express=True) == 14.0\n    assert shipping_cost(50.0, 1.0, express=True) == 16.0\n    assert shipping_cost(50.01, 1.0, express=True) == 16.0\n\ndef test_weight_fee_per_kg():\n    assert shipping_cost(49.99, 1.0) == 4.0\n    assert shipping_cost(49.99, 2.0) == 5.5\n    assert shipping_cost(49.99, 3.0) == 7.0\n\ndef test_rounding():\n    assert shipping_cost(49.99, 1.0) == 4.0\n    assert shipping_cost(50.0, 1.0) == 5.5\n    assert shipping_cost(50.01, 1.0) == 5.5\n",
+      "tests": [
+        "test_free_shipping_thresholds",
+        "test_base_fee_weight_fee",
+        "test_express_shipping",
+        "test_weight_fee_per_kg",
+        "test_rounding"
+      ],
+      "log": "Static checks passed: 5 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n________________________ test_free_shipping_thresholds _________________________\ntests/test_pricing_shipping_cost.py:6: in test_free_shipping_thresholds\n    assert shipping_cost(49.99, 1.0) == 0.0\nE   assert 5.5 == 0.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n___________________________ test_base_fee_weight_fee ___________________________\ntests/test_pricing_shipping_cost.py:11: in test_base_fee_weight_fee\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n____________________________ test_express_shipping _____________________________\ntests/test_pricing_shipping_cost.py:16: in test_express_shipping\n    assert shipping_cost(49.99, 1.0, express=True) == 14.0\nE   assert 15.5 == 14.0\nE    +  where 15.5 = shipping_cost(49.99, 1.0, express=True)\n____________________________ test_weight_fee_per_kg ____________________________\ntests/test_pricing_shipping_cost.py:21: in test_weight_fee_per_kg\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n________________________________ test_rounding _________________________________\ntests/test_pricing_shipping_cost.py:26: in test_rounding\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n=========================== short test summary info ============================\nFAILED tests/test_pricing_shipping_cost.py::test_free_shipping_thresholds - a...\nFAILED tests/test_pricing_shipping_cost.py::test_base_fee_weight_fee - assert...\nFAILED tests/test_pricing_shipping_cost.py::test_express_shipping - assert 15...\nFAILED tests/test_pricing_shipping_cost.py::test_weight_fee_per_kg - assert 5...\nFAILED tests/test_pricing_shipping_cost.py::test_rounding - assert 5.5 == 4.0\n5 failed in 0.04s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 5 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n________________________ test_free_shipping_thresholds _________________________\ntests/test_pricing_shipping_cost.py:6: in test_free_shipping_thresholds\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n___________________________ test_base_fee_weight_fee ___________________________\ntests/test_pricing_shipping_cost.py:11: in test_base_fee_weight_fee\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n____________________________ test_express_shipping _____________________________\ntests/test_pricing_shipping_cost.py:16: in test_express_shipping\n    assert shipping_cost(49.99, 1.0, express=True) == 14.0\nE   assert 15.5 == 14.0\nE    +  where 15.5 = shipping_cost(49.99, 1.0, express=True)\n____________________________ test_weight_fee_per_kg ____________________________\ntests/test_pricing_shipping_cost.py:21: in test_weight_fee_per_kg\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n________________________________ test_rounding _________________________________\ntests/test_pricing_shipping_cost.py:26: in test_rounding\n    assert shipping_cost(49.99, 1.0) == 4.0\nE   assert 5.5 == 4.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n=========================== short test summary info ============================\nFAILED tests/test_pricing_shipping_cost.py::test_free_shipping_thresholds - a...\nFAILED tests/test_pricing_shipping_cost.py::test_base_fee_weight_fee - assert...\nFAILED tests/test_pricing_shipping_cost.py::test_express_shipping - assert 15...\nFAILED tests/test_pricing_shipping_cost.py::test_weight_fee_per_kg - assert 5...\nFAILED tests/test_pricing_shipping_cost.py::test_rounding - assert 5.5 == 4.0\n5 failed in 0.04s\n\nThe test file was rejected before running:\n- no usable test is left",
+      "generationMs": 266144,
+      "verificationMs": 1203
+    },
+    {
+      "verdict": "weak",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "Only 3 of 5 planted bugs were caught (60%). The minimum is 70%.",
+        "2 survived. Some may behave the same as the original, so check them before adding tests."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15
+        ]
+      },
+      "mutation": {
+        "generated": 5,
+        "notSelected": 0,
+        "killed": 3,
+        "survived": 2,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 5,
+        "score": 60,
+        "mutants": [
+          {
+            "operator": "comparison",
+            "description": "< → <=",
+            "line": 8,
+            "original": "if value < low:",
+            "mutated": "if value <= low:",
+            "id": 1,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 478.77286300004926
+          },
+          {
+            "operator": "return",
+            "description": "low → None",
+            "line": 9,
+            "original": "return low",
+            "mutated": "return None",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_clamp_value_below_low",
+            "detail": "assert None == 1.0\n +  where None = clamp(0.5, 1.0, 2.0)",
+            "durationMs": 532.9387959999731
+          },
+          {
+            "operator": "comparison",
+            "description": "> → >=",
+            "line": 10,
+            "original": "if value > high:",
+            "mutated": "if value >= high:",
+            "id": 3,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 611.9324250000063
+          },
+          {
+            "operator": "return",
+            "description": "high → None",
+            "line": 11,
+            "original": "return high",
+            "mutated": "return None",
+            "id": 4,
+            "status": "killed",
+            "killedBy": "test_clamp_value_above_high",
+            "detail": "assert None == 2.0\n +  where None = clamp(2.5, 0.5, 2.0)",
+            "durationMs": 697.8990619999822
+          },
+          {
+            "operator": "return",
+            "description": "value → None",
+            "line": 12,
+            "original": "return value",
+            "mutated": "return None",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_clamp_value_equal_low",
+            "detail": "assert None == 1.0\n +  where None = clamp(1.0, 1.0, 2.0)",
+            "durationMs": 410.71603300003335
+          }
+        ]
+      },
+      "dropped": [],
+      "repaired": false,
+      "firstRun": {
+        "passed": 6,
+        "total": 6
+      },
+      "file": "shopkit/validation.py",
+      "qualname": "clamp",
+      "functionHash": "0288a332332cab60",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_validation_clamp.py",
+      "code": "import pytest\nfrom shopkit.validation import clamp\n\n\ndef test_clamp_value_below_low():\n    assert clamp(0.5, 1.0, 2.0) == 1.0\n\n\ndef test_clamp_value_equal_low():\n    assert clamp(1.0, 1.0, 2.0) == 1.0\n\n\ndef test_clamp_value_above_low():\n    assert clamp(1.5, 1.0, 2.0) == 1.5\n\n\ndef test_clamp_value_below_high():\n    assert clamp(1.5, 0.5, 2.0) == 1.5\n\n\ndef test_clamp_value_equal_high():\n    assert clamp(2.0, 0.5, 2.0) == 2.0\n\n\ndef test_clamp_value_above_high():\n    assert clamp(2.5, 0.5, 2.0) == 2.0\n",
+      "tests": [
+        "test_clamp_value_below_low",
+        "test_clamp_value_equal_low",
+        "test_clamp_value_above_low",
+        "test_clamp_value_below_high",
+        "test_clamp_value_equal_high",
+        "test_clamp_value_above_high"
+      ],
+      "log": "Static checks passed: 6 test(s).\n\nOriginal code, run 1:\n......                                                                   [100%]\n6 passed in 0.02s\n\nOriginal code, run 2 (different hash seed):\n......                                                                   [100%]\n6 passed in 0.01s",
+      "generationMs": 57497,
+      "verificationMs": 2575
+    },
+    {
+      "verdict": "failed",
+      "reasons": [
+        "The tests do not pass on the original code.",
+        "5 test(s) failed."
+      ],
+      "coverage": null,
+      "mutation": null,
+      "dropped": [
+        {
+          "name": "test_len_sku_not_8",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_sku_3_not_dash",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_letters_is_alpha",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_letters_is_upper",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_digits_is_digit",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 0,
+        "total": 5
+      },
+      "file": "shopkit/validation.py",
+      "qualname": "is_valid_sku",
+      "functionHash": "2bd023ad044fb02c",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_validation_is_valid_sku.py",
+      "code": "import pytest\nfrom shopkit.validation import is_valid_sku\n\n\ndef test_len_sku_not_8():\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC1234')\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123')\n\n\ndef test_sku_3_not_dash():\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC1234')\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123')\n\n\ndef test_letters_is_alpha():\n    assert is_valid_sku('ABC-1234')\n    assert not is_valid_sku('abc-1234')\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC-1234')\n\n\ndef test_letters_is_upper():\n    assert is_valid_sku('ABC-1234')\n    assert not is_valid_sku('abc-1234')\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC-1234')\n\n\ndef test_digits_is_digit():\n    assert is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC-1234')\n    assert not is_valid_sku('ABC-1234')\n",
+      "tests": [
+        "test_len_sku_not_8",
+        "test_sku_3_not_dash",
+        "test_letters_is_alpha",
+        "test_letters_is_upper",
+        "test_digits_is_digit"
+      ],
+      "log": "Static checks passed: 5 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_len_sku_not_8 ______________________________\ntests/test_validation_is_valid_sku.py:6: in test_len_sku_not_8\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n_____________________________ test_sku_3_not_dash ______________________________\ntests/test_validation_is_valid_sku.py:13: in test_sku_3_not_dash\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_letters_is_alpha _____________________________\ntests/test_validation_is_valid_sku.py:22: in test_letters_is_alpha\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_letters_is_upper _____________________________\ntests/test_validation_is_valid_sku.py:29: in test_letters_is_upper\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n_____________________________ test_digits_is_digit _____________________________\ntests/test_validation_is_valid_sku.py:35: in test_digits_is_digit\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n=========================== short test summary info ============================\nFAILED tests/test_validation_is_valid_sku.py::test_len_sku_not_8 - AssertionE...\nFAILED tests/test_validation_is_valid_sku.py::test_sku_3_not_dash - Assertion...\nFAILED tests/test_validation_is_valid_sku.py::test_letters_is_alpha - Asserti...\nFAILED tests/test_validation_is_valid_sku.py::test_letters_is_upper - Asserti...\nFAILED tests/test_validation_is_valid_sku.py::test_digits_is_digit - Assertio...\n5 failed in 0.06s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 5 test(s).\n\nOriginal code, run 1:\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_len_sku_not_8 ______________________________\ntests/test_validation_is_valid_sku.py:6: in test_len_sku_not_8\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n_____________________________ test_sku_3_not_dash ______________________________\ntests/test_validation_is_valid_sku.py:13: in test_sku_3_not_dash\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_letters_is_alpha _____________________________\ntests/test_validation_is_valid_sku.py:22: in test_letters_is_alpha\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_letters_is_upper _____________________________\ntests/test_validation_is_valid_sku.py:29: in test_letters_is_upper\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n_____________________________ test_digits_is_digit _____________________________\ntests/test_validation_is_valid_sku.py:35: in test_digits_is_digit\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n=========================== short test summary info ============================\nFAILED tests/test_validation_is_valid_sku.py::test_len_sku_not_8 - AssertionE...\nFAILED tests/test_validation_is_valid_sku.py::test_sku_3_not_dash - Assertion...\nFAILED tests/test_validation_is_valid_sku.py::test_letters_is_alpha - Asserti...\nFAILED tests/test_validation_is_valid_sku.py::test_letters_is_upper - Asserti...\nFAILED tests/test_validation_is_valid_sku.py::test_digits_is_digit - Assertio...\n5 failed in 0.04s\n\nThe test file was rejected before running:\n- no usable test is left",
+      "generationMs": 238307,
+      "verificationMs": 1564
+    }
+  ],
+  "unanswered": []
+}

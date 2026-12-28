@@ -1,0 +1,277 @@
+{
+  "name": "testforge",
+  "displayName": "TestForge",
+  "description": "Generates pytest tests with a local Ollama model, then proves they work: each one must pass, add coverage and catch planted bugs.",
+  "version": "0.3.0",
+  "publisher": "testforge-dev",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0d1320",
+    "theme": "dark"
+  },
+  "categories": [
+    "Testing",
+    "AI",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "python",
+    "pytest",
+    "mutation testing",
+    "test generation",
+    "unit tests",
+    "coverage",
+    "ollama",
+    "local llm",
+    "ai"
+  ],
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "TestForge runs the project's Python code and tests."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "TestForge needs files on disk to run tests."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "testforge",
+          "title": "TestForge",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "testforge": [
+        {
+          "id": "testforge.sidebar",
+          "name": "Overview",
+          "type": "webview",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "testforge.generateTests",
+        "title": "Generate Tests for Function",
+        "category": "TestForge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "testforge.refreshCoverage",
+        "title": "Refresh Coverage",
+        "category": "TestForge",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "testforge.runVerification",
+        "title": "Verify Tests Again",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.openReview",
+        "title": "Open Review",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.acceptTest",
+        "title": "Accept Test",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.rejectTest",
+        "title": "Reject Test",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.previewChanges",
+        "title": "Preview Changes",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.selectModel",
+        "title": "Select Ollama Model",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.checkEnvironment",
+        "title": "Check Setup",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.installPackages",
+        "title": "Install pytest and coverage",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.cancel",
+        "title": "Cancel",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.showLog",
+        "title": "Show Log",
+        "category": "TestForge"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "testforge.refreshCoverage",
+          "when": "view == testforge.sidebar",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "testforge.generateTests",
+          "when": "editorLangId == python && resourceScheme == file",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TestForge",
+      "properties": {
+        "testforge.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Python 3.10+ interpreter to use. Empty means automatic: the Python extension's choice, then .venv, then the system."
+        },
+        "testforge.model": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Ollama model that writes the tests. Empty means the best installed coding model."
+        },
+        "testforge.ollamaEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "scope": "machine",
+          "description": "Address of Ollama."
+        },
+        "testforge.allowRemoteOllama": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Allow an Ollama address on another computer. Your code is sent there."
+        },
+        "testforge.generationTimeoutSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "description": "Longest wait for a reply from the model."
+        },
+        "testforge.contextLength": {
+          "type": "integer",
+          "default": 8192,
+          "minimum": 2048,
+          "description": "Context window requested from the model, in tokens. More needs more memory."
+        },
+        "testforge.coverageFile": {
+          "type": "string",
+          "default": "coverage.json",
+          "scope": "resource",
+          "description": "A report made with 'coverage json', relative to the folder. Used when newer than TestForge's own."
+        },
+        "testforge.coverageTimeoutSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "scope": "resource",
+          "description": "Longest run of your own test suite when measuring coverage."
+        },
+        "testforge.testTimeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "scope": "resource",
+          "description": "Longest run of generated tests in the sandbox."
+        },
+        "testforge.maxMutants": {
+          "type": "integer",
+          "default": 40,
+          "minimum": 1,
+          "maximum": 500,
+          "scope": "resource",
+          "description": "Most planted bugs to test per function."
+        },
+        "testforge.concurrency": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "scope": "machine",
+          "description": "Planted bugs tested at the same time."
+        },
+        "testforge.memoryLimitMb": {
+          "type": "integer",
+          "default": 4096,
+          "minimum": 0,
+          "scope": "machine",
+          "description": "Memory limit for sandboxed tests on Linux. 0 turns it off."
+        },
+        "testforge.minimumMutationScore": {
+          "type": "number",
+          "default": 70,
+          "minimum": 0,
+          "maximum": 100,
+          "scope": "resource",
+          "description": "Mutation score below which tests are marked as weak evidence."
+        },
+        "testforge.sandboxExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Names of extra files or folders to leave out of the sandbox copy, such as large data folders."
+        },
+        "testforge.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show coverage and Generate Tests above functions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "test": "npm run build && node scripts/test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository -o testforge.vsix",
+    "vscode:prepublish": "npm run build -- --production",
+    "setup:python": "node scripts/setup-python.js",
+    "setup:ollama": "node esbuild.js && node dist/cli.js setup-ollama",
+    "demo": "node esbuild.js && node dist/cli.js demo",
+    "benchmark": "node esbuild.js && node dist/cli.js benchmark"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "typescript": "^5.9.3"
+  }
+}

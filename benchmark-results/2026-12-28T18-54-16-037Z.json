@@ -1,0 +1,955 @@
+{
+  "created": "2026-12-28T18:54:16.037Z",
+  "machine": {
+    "platform": "Linux 6.8.0-1073-azure",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 2,
+    "memoryGb": 8
+  },
+  "settings": {
+    "testTimeoutMs": 30000,
+    "maxMutants": 40,
+    "concurrency": 2,
+    "memoryMb": 4096,
+    "minimumMutationScore": 70,
+    "sandboxExclude": []
+  },
+  "summary": {
+    "source": "Ollama · qwen2.5-coder:3b",
+    "project": "sample_project",
+    "python": "3.14.2",
+    "functions": 6,
+    "unanswered": 0,
+    "verified": 4,
+    "weak": 2,
+    "failed": 0,
+    "rejectedBeforeRunning": 0,
+    "keptTests": 28,
+    "firstDraftTests": 33,
+    "firstDraftPassRate": 60.6,
+    "repaired": 4,
+    "coverageBefore": 37.3,
+    "coverageAfter": 100,
+    "validMutants": 39,
+    "killedMutants": 31,
+    "timedOutMutants": 0,
+    "invalidMutants": 0,
+    "mutationScore": 79.5,
+    "averageGenerationMs": 167121,
+    "averageVerificationMs": 3740
+  },
+  "results": [
+    {
+      "verdict": "verified",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "3 of 3 planted bugs were caught (100%).",
+        "Removed 3 test(s) or check(s) that were wrong or checked nothing: test_remove_with_quantity_just_above_available; test_remove_with_negative_quantity, with pytest.raises(ValueError) as excinfo:; test_remove_with_negative_quantity."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          6,
+          10,
+          13,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          24,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32
+        ]
+      },
+      "mutation": {
+        "generated": 3,
+        "notSelected": 0,
+        "killed": 3,
+        "survived": 0,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 3,
+        "score": 100,
+        "mutants": [
+          {
+            "operator": "comparison",
+            "description": "> → >=",
+            "line": 27,
+            "original": "if quantity > available:",
+            "mutated": "if quantity >= available:",
+            "id": 1,
+            "status": "killed",
+            "killedBy": "test_remove_with_quantity_equal_to_available",
+            "detail": "shopkit.inventory.OutOfStock: SKU1: wanted 5, have 5",
+            "durationMs": 594.2974669999967
+          },
+          {
+            "operator": "arithmetic",
+            "description": "- → +",
+            "line": 29,
+            "original": "self._stock[sku] = available - quantity",
+            "mutated": "self._stock[sku] = available + quantity",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_remove_with_quantity_equal_to_available",
+            "detail": "AssertionError: assert 10 == 0\n +  where 10 = remove('SKU1', 5)\n +    where remove = <shopkit.inventory.Inventory object at 0x7b6f7346f230>.remove",
+            "durationMs": 634.1006209999905
+          },
+          {
+            "operator": "return",
+            "description": "self._stock[sku] → None",
+            "line": 30,
+            "original": "return self._stock[sku]",
+            "mutated": "return None",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_remove_with_quantity_equal_to_available",
+            "detail": "AssertionError: assert None == 0\n +  where None = remove('SKU1', 5)\n +    where remove = <shopkit.inventory.Inventory object at 0x750ca427b230>.remove",
+            "durationMs": 364.70868199999677
+          }
+        ]
+      },
+      "dropped": [
+        {
+          "name": "test_remove_with_quantity_just_above_available",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_remove_with_negative_quantity, with pytest.raises(ValueError) as excinfo:",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_remove_with_negative_quantity",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 3,
+        "total": 5
+      },
+      "file": "shopkit/inventory.py",
+      "qualname": "Inventory.remove",
+      "functionHash": "9d582a76c831f303",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_inventory_inventory_remove.py",
+      "code": "import pytest\nfrom shopkit.inventory import Inventory\nfrom shopkit.inventory import OutOfStock\n\n\ndef test_remove_with_quantity_equal_to_available():\n    inventory = Inventory()\n    inventory.add('SKU1', 5)\n    assert inventory.remove('SKU1', 5) == 0\n\n\ndef test_remove_with_quantity_just_below_available():\n    inventory = Inventory()\n    inventory.add('SKU1', 5)\n    assert inventory.remove('SKU1', 4) == 1\n\n\ndef test_remove_with_quantity_greater_than_available():\n    inventory = Inventory()\n    inventory.add('SKU1', 5)\n    with pytest.raises(OutOfStock) as excinfo:\n        inventory.remove('SKU1', 6)\n    assert str(excinfo.value) == 'SKU1: wanted 6, have 5'\n",
+      "tests": [
+        "test_remove_with_quantity_equal_to_available",
+        "test_remove_with_quantity_just_below_available",
+        "test_remove_with_quantity_greater_than_available"
+      ],
+      "log": "Static checks passed: 5 test(s).\n\nOriginal code, run 1:\n..F.F                                                                    [100%]\n=================================== FAILURES ===================================\n________________ test_remove_with_quantity_just_above_available ________________\ntests/test_inventory_inventory_remove.py:21: in test_remove_with_quantity_just_above_available\n    assert inventory.remove('SKU1', 6) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: SKU1: wanted 6, have 5\n______________________ test_remove_with_negative_quantity ______________________\ntests/test_inventory_inventory_remove.py:35: in test_remove_with_negative_quantity\n    with pytest.raises(ValueError) as excinfo:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE ValueError\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_remove.py::test_remove_with_quantity_just_above_available\nFAILED tests/test_inventory_inventory_remove.py::test_remove_with_negative_quantity\n2 failed, 3 passed in 0.03s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 5 test(s).\n\nOriginal code, run 1:\n..F.F                                                                    [100%]\n=================================== FAILURES ===================================\n________________ test_remove_with_quantity_just_above_available ________________\ntests/test_inventory_inventory_remove.py:21: in test_remove_with_quantity_just_above_available\n    assert inventory.remove('SKU1', 6) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshopkit/inventory.py:28: in remove\n    raise OutOfStock(f\"{sku}: wanted {quantity}, have {available}\")\nE   shopkit.inventory.OutOfStock: SKU1: wanted 6, have 5\n______________________ test_remove_with_negative_quantity ______________________\ntests/test_inventory_inventory_remove.py:35: in test_remove_with_negative_quantity\n    with pytest.raises(ValueError) as excinfo:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE ValueError\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_remove.py::test_remove_with_quantity_just_above_available\nFAILED tests/test_inventory_inventory_remove.py::test_remove_with_negative_quantity\n2 failed, 3 passed in 0.03s\n\nRemoved:\n- test_remove_with_quantity_just_above_available (failed on the original code)\n- test_remove_with_negative_quantity, with pytest.raises(ValueError) as excinfo: (failed on the original code)\n\nStatic checks passed: 4 test(s).\n\nOriginal code, run 1:\n...F                                                                     [100%]\n=================================== FAILURES ===================================\n______________________ test_remove_with_negative_quantity ______________________\ntests/test_inventory_inventory_remove.py:29: in test_remove_with_negative_quantity\n    assert str(excinfo.value) == 'quantity must be positive'\n               ^^^^^^^\nE   NameError: name 'excinfo' is not defined\n=========================== short test summary info ============================\nFAILED tests/test_inventory_inventory_remove.py::test_remove_with_negative_quantity\n1 failed, 3 passed in 0.03s\n\nRemoved:\n- test_remove_with_negative_quantity (failed on the original code)\n\nStatic checks passed: 3 test(s).\n\nOriginal code, run 1:\n...                                                                      [100%]\n3 passed in 0.01s\n\nOriginal code, run 2 (different hash seed):\n...                                                                      [100%]\n3 passed in 0.01s",
+      "generationMs": 240216,
+      "verificationMs": 3702
+    },
+    {
+      "verdict": "verified",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "3 of 3 planted bugs were caught (100%)."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          34
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          6,
+          10,
+          13,
+          14,
+          15,
+          17,
+          19,
+          21,
+          22,
+          24,
+          32,
+          34
+        ]
+      },
+      "mutation": {
+        "generated": 3,
+        "notSelected": 0,
+        "killed": 3,
+        "survived": 0,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 3,
+        "score": 100,
+        "mutants": [
+          {
+            "operator": "return",
+            "description": "sku in self._stock and self._stock[sku]… → None",
+            "line": 34,
+            "original": "return sku in self._stock and self._stock[sku] <= self.reorder_level",
+            "mutated": "return None",
+            "id": 1,
+            "status": "killed",
+            "killedBy": "test_needs_reorder_sku_in_stock_and_stock_level_equal_to_reorder_level",
+            "detail": "AssertionError: assert None == True\n +  where None = needs_reorder('sku1')\n +    where needs_reorder = <shopkit.inventory.Inventory object at 0x76628108f4d0>.needs_reorder",
+            "durationMs": 747.4204099999624
+          },
+          {
+            "operator": "boolean",
+            "description": "and → or",
+            "line": 34,
+            "original": "return sku in self._stock and self._stock[sku] <= self.reorder_level",
+            "mutated": "return sku in self._stock or self._stock[sku] <= self.reorder_level",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_needs_reorder_sku_in_stock_and_stock_level_above_reorder_level",
+            "detail": "AssertionError: assert True == False\n +  where True = needs_reorder('sku1')\n +    where needs_reorder = <shopkit.inventory.Inventory object at 0x7688b08a9950>.needs_reorder",
+            "durationMs": 732.6177370000514
+          },
+          {
+            "operator": "comparison",
+            "description": "<= → <",
+            "line": 34,
+            "original": "return sku in self._stock and self._stock[sku] <= self.reorder_level",
+            "mutated": "return sku in self._stock and self._stock[sku] < self.reorder_level",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_needs_reorder_sku_in_stock_and_stock_level_equal_to_reorder_level",
+            "detail": "AssertionError: assert False == True\n +  where False = needs_reorder('sku1')\n +    where needs_reorder = <shopkit.inventory.Inventory object at 0x72c5416374d0>.needs_reorder",
+            "durationMs": 361.6379480000469
+          }
+        ]
+      },
+      "dropped": [],
+      "repaired": false,
+      "firstRun": {
+        "passed": 4,
+        "total": 4
+      },
+      "file": "shopkit/inventory.py",
+      "qualname": "Inventory.needs_reorder",
+      "functionHash": "19c17c48185fa6cb",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_inventory_inventory_needs_reorder.py",
+      "code": "import pytest\nfrom shopkit.inventory import Inventory\n\n@pytest.fixture\ndef inventory():\n    return Inventory()\n\n\ndef test_needs_reorder_sku_in_stock_and_stock_level_equal_to_reorder_level(inventory):\n    inventory.add('sku1', 5)\n    assert inventory.needs_reorder('sku1') == True\n\n\ndef test_needs_reorder_sku_in_stock_and_stock_level_below_reorder_level(inventory):\n    inventory.add('sku1', 4)\n    assert inventory.needs_reorder('sku1') == True\n\n\ndef test_needs_reorder_sku_in_stock_and_stock_level_above_reorder_level(inventory):\n    inventory.add('sku1', 6)\n    assert inventory.needs_reorder('sku1') == False\n\n\ndef test_needs_reorder_sku_not_in_stock(inventory):\n    assert inventory.needs_reorder('sku2') == False\n",
+      "tests": [
+        "test_needs_reorder_sku_in_stock_and_stock_level_equal_to_reorder_level",
+        "test_needs_reorder_sku_in_stock_and_stock_level_below_reorder_level",
+        "test_needs_reorder_sku_in_stock_and_stock_level_above_reorder_level",
+        "test_needs_reorder_sku_not_in_stock"
+      ],
+      "log": "Static checks passed: 4 test(s).\n\nOriginal code, run 1:\n....                                                                     [100%]\n4 passed in 0.02s\n\nOriginal code, run 2 (different hash seed):\n....                                                                     [100%]\n4 passed in 0.01s",
+      "generationMs": 85003,
+      "verificationMs": 2147
+    },
+    {
+      "verdict": "verified",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "10 of 12 planted bugs were caught (83.3%).",
+        "2 survived. Some may behave the same as the original, so check them before adding tests."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          5,
+          8,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25
+        ]
+      },
+      "mutation": {
+        "generated": 12,
+        "notSelected": 0,
+        "killed": 10,
+        "survived": 2,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 12,
+        "score": 83.3,
+        "mutants": [
+          {
+            "operator": "comparison",
+            "description": "< → <=",
+            "line": 15,
+            "original": "if quantity < 0:",
+            "mutated": "if quantity <= 0:",
+            "id": 1,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 545.6269740000134
+          },
+          {
+            "operator": "boundary",
+            "description": "0 → 1",
+            "line": 15,
+            "original": "if quantity < 0:",
+            "mutated": "if quantity < 1:",
+            "id": 2,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 493.43244200001936
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 17,
+            "original": "total = quantity * unit_price",
+            "mutated": "total = quantity / unit_price",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_49",
+            "detail": "assert 4.41 == 441.0\n +  where 4.41 = bulk_discount(49, 10)",
+            "durationMs": 643.9131339999731
+          },
+          {
+            "operator": "comparison",
+            "description": ">= → >",
+            "line": 18,
+            "original": "if quantity >= 50:",
+            "mutated": "if quantity > 50:",
+            "id": 4,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_50",
+            "detail": "assert 450.0 == 400.0\n +  where 450.0 = bulk_discount(50, 10)",
+            "durationMs": 666.1366709999857
+          },
+          {
+            "operator": "boundary",
+            "description": "50 → 51",
+            "line": 18,
+            "original": "if quantity >= 50:",
+            "mutated": "if quantity >= 51:",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_50",
+            "detail": "assert 450.0 == 400.0\n +  where 450.0 = bulk_discount(50, 10)",
+            "durationMs": 623.0785899999901
+          },
+          {
+            "operator": "return",
+            "description": "round(total * 0.8, 2) → None",
+            "line": 19,
+            "original": "return round(total * 0.8, 2)",
+            "mutated": "return None",
+            "id": 6,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_50",
+            "detail": "assert None == 400.0\n +  where None = bulk_discount(50, 10)",
+            "durationMs": 628.5913130000117
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 19,
+            "original": "return round(total * 0.8, 2)",
+            "mutated": "return round(total / 0.8, 2)",
+            "id": 7,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_50",
+            "detail": "assert 625.0 == 400.0\n +  where 625.0 = bulk_discount(50, 10)",
+            "durationMs": 574.3198029999621
+          },
+          {
+            "operator": "comparison",
+            "description": ">= → >",
+            "line": 20,
+            "original": "if quantity >= 10:",
+            "mutated": "if quantity > 10:",
+            "id": 8,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_10",
+            "detail": "assert 100 == 90.0\n +  where 100 = bulk_discount(10, 10)",
+            "durationMs": 617.8663370000431
+          },
+          {
+            "operator": "boundary",
+            "description": "10 → 11",
+            "line": 20,
+            "original": "if quantity >= 10:",
+            "mutated": "if quantity >= 11:",
+            "id": 9,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_10",
+            "detail": "assert 100 == 90.0\n +  where 100 = bulk_discount(10, 10)",
+            "durationMs": 545.3490170000587
+          },
+          {
+            "operator": "return",
+            "description": "round(total * 0.9, 2) → None",
+            "line": 21,
+            "original": "return round(total * 0.9, 2)",
+            "mutated": "return None",
+            "id": 10,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_49",
+            "detail": "assert None == 441.0\n +  where None = bulk_discount(49, 10)",
+            "durationMs": 528.1833939999342
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 21,
+            "original": "return round(total * 0.9, 2)",
+            "mutated": "return round(total / 0.9, 2)",
+            "id": 11,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_49",
+            "detail": "assert 544.44 == 441.0\n +  where 544.44 = bulk_discount(49, 10)",
+            "durationMs": 571.2601599999471
+          },
+          {
+            "operator": "return",
+            "description": "round(total, 2) → None",
+            "line": 22,
+            "original": "return round(total, 2)",
+            "mutated": "return None",
+            "id": 12,
+            "status": "killed",
+            "killedBy": "test_quantity_equal_to_9",
+            "detail": "assert None == 90.0\n +  where None = bulk_discount(9, 10)",
+            "durationMs": 548.46907500003
+          }
+        ]
+      },
+      "dropped": [],
+      "repaired": true,
+      "firstRun": {
+        "passed": 2,
+        "total": 7
+      },
+      "file": "shopkit/pricing.py",
+      "qualname": "bulk_discount",
+      "functionHash": "46f0752d2ceb3357",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_pricing_bulk_discount.py",
+      "code": "import pytest\nfrom shopkit.pricing import bulk_discount\n\n\ndef test_quantity_less_than_zero():\n    with pytest.raises(ValueError):\n        bulk_discount(-1, 10)\n\n\ndef test_quantity_equal_to_49():\n    assert bulk_discount(49, 10) == 441.0\n\n\ndef test_quantity_equal_to_50():\n    assert bulk_discount(50, 10) == 400.0\n\n\ndef test_quantity_equal_to_51():\n    assert bulk_discount(51, 10) == 408.0\n\n\ndef test_quantity_equal_to_9():\n    assert bulk_discount(9, 10) == 90.0\n\n\ndef test_quantity_equal_to_10():\n    assert bulk_discount(10, 10) == 90.0\n\n\ndef test_quantity_equal_to_11():\n    assert bulk_discount(11, 10) == 99.0\n",
+      "tests": [
+        "test_quantity_less_than_zero",
+        "test_quantity_equal_to_49",
+        "test_quantity_equal_to_50",
+        "test_quantity_equal_to_51",
+        "test_quantity_equal_to_9",
+        "test_quantity_equal_to_10",
+        "test_quantity_equal_to_11"
+      ],
+      "log": "Static checks passed: 7 test(s).\n\nOriginal code, run 1:\nFFFF..F                                                                  [100%]\n=================================== FAILURES ===================================\n_________________________ test_quantity_less_than_zero _________________________\ntests/test_pricing_bulk_discount.py:6: in test_quantity_less_than_zero\n    assert bulk_discount(-1, 10) == 0.0\n           ^^^^^^^^^^^^^^^^^^^^^\nshopkit/pricing.py:16: in bulk_discount\n    raise ValueError(\"quantity cannot be negative\")\nE   ValueError: quantity cannot be negative\n__________________________ test_quantity_equal_to_49 ___________________________\ntests/test_pricing_bulk_discount.py:12: in test_quantity_equal_to_49\n    assert bulk_discount(49, 10) == 490.0\nE   assert 441.0 == 490.0\nE    +  where 441.0 = bulk_discount(49, 10)\n__________________________ test_quantity_equal_to_50 ___________________________\ntests/test_pricing_bulk_discount.py:16: in test_quantity_equal_to_50\n    assert bulk_discount(50, 10) == 450.0\nE   assert 400.0 == 450.0\nE    +  where 400.0 = bulk_discount(50, 10)\n__________________________ test_quantity_equal_to_51 ___________________________\ntests/test_pricing_bulk_discount.py:20: in test_quantity_equal_to_51\n    assert bulk_discount(51, 10) == 450.0\nE   assert 408.0 == 450.0\nE    +  where 408.0 = bulk_discount(51, 10)\n__________________________ test_quantity_equal_to_11 ___________________________\ntests/test_pricing_bulk_discount.py:32: in test_quantity_equal_to_11\n    assert bulk_discount(11, 10) == 90.0\nE   assert 99.0 == 90.0\nE    +  where 99.0 = bulk_discount(11, 10)\n=========================== short test summary info ============================\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_less_than_zero - Va...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_equal_to_49 - asser...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_equal_to_50 - asser...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_equal_to_51 - asser...\nFAILED tests/test_pricing_bulk_discount.py::test_quantity_equal_to_11 - asser...\n5 failed, 2 passed in 0.04s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 7 test(s).\n\nOriginal code, run 1:\n.......                                                                  [100%]\n7 passed in 0.02s\n\nOriginal code, run 2 (different hash seed):\n.......                                                                  [100%]\n7 passed in 0.01s",
+      "generationMs": 187673,
+      "verificationMs": 5200
+    },
+    {
+      "verdict": "verified",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "7 of 7 planted bugs were caught (100%).",
+        "Removed 3 test(s) or check(s) that were wrong or checked nothing: test_free_shipping_threshold_49_99; test_standard_shipping_cost; test_rounding_to_two_decimal_places."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          5,
+          8,
+          13,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      "mutation": {
+        "generated": 7,
+        "notSelected": 0,
+        "killed": 7,
+        "survived": 0,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 7,
+        "score": 100,
+        "mutants": [
+          {
+            "operator": "boolean",
+            "description": "and → or",
+            "line": 27,
+            "original": "if order_total >= FREE_SHIPPING_THRESHOLD and not express:",
+            "mutated": "if order_total >= FREE_SHIPPING_THRESHOLD or not express:",
+            "id": 1,
+            "status": "killed",
+            "killedBy": "test_express_shipping_cost",
+            "detail": "assert 0.0 == ((4.0 + (1.0 * 1.5)) + 10.0)\n +  where 0.0 = shipping_cost(50.0, 1.0, express=True)",
+            "durationMs": 546.9642529999837
+          },
+          {
+            "operator": "comparison",
+            "description": ">= → >",
+            "line": 27,
+            "original": "if order_total >= FREE_SHIPPING_THRESHOLD and not express:",
+            "mutated": "if order_total > FREE_SHIPPING_THRESHOLD and not express:",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_free_shipping_threshold_50_0",
+            "detail": "assert 5.5 == 0.0\n +  where 5.5 = shipping_cost(50.0, 1.0)",
+            "durationMs": 596.0131210000254
+          },
+          {
+            "operator": "return",
+            "description": "0.0 → 1.0",
+            "line": 28,
+            "original": "return 0.0",
+            "mutated": "return 1.0",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_free_shipping_threshold_50_0",
+            "detail": "assert 1.0 == 0.0\n +  where 1.0 = shipping_cost(50.0, 1.0)",
+            "durationMs": 555.8023259999463
+          },
+          {
+            "operator": "arithmetic",
+            "description": "+ → -",
+            "line": 29,
+            "original": "cost = 4.0 + weight_kg * 1.5",
+            "mutated": "cost = 4.0 - weight_kg * 1.5",
+            "id": 4,
+            "status": "killed",
+            "killedBy": "test_express_shipping_cost",
+            "detail": "assert 12.5 == ((4.0 + (1.0 * 1.5)) + 10.0)\n +  where 12.5 = shipping_cost(50.0, 1.0, express=True)",
+            "durationMs": 532.7065909999656
+          },
+          {
+            "operator": "arithmetic",
+            "description": "* → /",
+            "line": 29,
+            "original": "cost = 4.0 + weight_kg * 1.5",
+            "mutated": "cost = 4.0 + weight_kg / 1.5",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_express_shipping_cost",
+            "detail": "assert 14.67 == ((4.0 + (1.0 * 1.5)) + 10.0)\n +  where 14.67 = shipping_cost(50.0, 1.0, express=True)",
+            "durationMs": 603.4801259998931
+          },
+          {
+            "operator": "arithmetic",
+            "description": "+= → -=",
+            "line": 31,
+            "original": "cost += 10.0",
+            "mutated": "cost -= 10.0",
+            "id": 6,
+            "status": "killed",
+            "killedBy": "test_express_shipping_cost",
+            "detail": "assert -4.5 == ((4.0 + (1.0 * 1.5)) + 10.0)\n +  where -4.5 = shipping_cost(50.0, 1.0, express=True)",
+            "durationMs": 622.0448310000356
+          },
+          {
+            "operator": "return",
+            "description": "round(cost, 2) → None",
+            "line": 32,
+            "original": "return round(cost, 2)",
+            "mutated": "return None",
+            "id": 7,
+            "status": "killed",
+            "killedBy": "test_express_shipping_cost",
+            "detail": "assert None == ((4.0 + (1.0 * 1.5)) + 10.0)\n +  where None = shipping_cost(50.0, 1.0, express=True)",
+            "durationMs": 478.73070099996403
+          }
+        ]
+      },
+      "dropped": [
+        {
+          "name": "test_free_shipping_threshold_49_99",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_standard_shipping_cost",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_rounding_to_two_decimal_places",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 3,
+        "total": 6
+      },
+      "file": "shopkit/pricing.py",
+      "qualname": "shipping_cost",
+      "functionHash": "2b73094a8d61d61c",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_pricing_shipping_cost.py",
+      "code": "import pytest\nfrom shopkit.pricing import shipping_cost\nFREE_SHIPPING_THRESHOLD = 50.0\n\ndef test_free_shipping_threshold_50_0():\n    assert shipping_cost(50.0, 1.0) == 0.0\n\ndef test_free_shipping_threshold_50_01():\n    assert shipping_cost(50.01, 1.0) == 0.0\n\ndef test_express_shipping_cost():\n    assert shipping_cost(50.0, 1.0, express=True) == 4.0 + 1.0 * 1.5 + 10.0\n",
+      "tests": [
+        "test_free_shipping_threshold_50_0",
+        "test_free_shipping_threshold_50_01",
+        "test_express_shipping_cost"
+      ],
+      "log": "Static checks passed: 6 test(s).\n\nOriginal code, run 1:\nF..F.F                                                                   [100%]\n=================================== FAILURES ===================================\n______________________ test_free_shipping_threshold_49_99 ______________________\ntests/test_pricing_shipping_cost.py:6: in test_free_shipping_threshold_49_99\n    assert shipping_cost(49.99, 1.0) == 0.0\nE   assert 5.5 == 0.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n_________________________ test_standard_shipping_cost __________________________\ntests/test_pricing_shipping_cost.py:15: in test_standard_shipping_cost\n    assert shipping_cost(50.0, 1.0) == 4.0 + 1.0 * 1.5\nE   assert 0.0 == (4.0 + (1.0 * 1.5))\nE    +  where 0.0 = shipping_cost(50.0, 1.0)\n_____________________ test_rounding_to_two_decimal_places ______________________\ntests/test_pricing_shipping_cost.py:21: in test_rounding_to_two_decimal_places\n    assert shipping_cost(50.0, 1.0) == pytest.approx(5.5, 0.01)\nE   assert 0.0 == 5.5 ± 0.055\nE     \nE     comparison failed\nE     Obtained: 0.0\nE     Expected: 5.5 ± 0.055\n=========================== short test summary info ============================\nFAILED tests/test_pricing_shipping_cost.py::test_free_shipping_threshold_49_99\nFAILED tests/test_pricing_shipping_cost.py::test_standard_shipping_cost - ass...\nFAILED tests/test_pricing_shipping_cost.py::test_rounding_to_two_decimal_places\n3 failed, 3 passed in 0.04s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 6 test(s).\n\nOriginal code, run 1:\nF..F.F                                                                   [100%]\n=================================== FAILURES ===================================\n______________________ test_free_shipping_threshold_49_99 ______________________\ntests/test_pricing_shipping_cost.py:6: in test_free_shipping_threshold_49_99\n    assert shipping_cost(49.99, 1.0) == 0.0\nE   assert 5.5 == 0.0\nE    +  where 5.5 = shipping_cost(49.99, 1.0)\n_________________________ test_standard_shipping_cost __________________________\ntests/test_pricing_shipping_cost.py:15: in test_standard_shipping_cost\n    assert shipping_cost(50.0, 1.0) == 4.0 + 1.0 * 1.5\nE   assert 0.0 == (4.0 + (1.0 * 1.5))\nE    +  where 0.0 = shipping_cost(50.0, 1.0)\n_____________________ test_rounding_to_two_decimal_places ______________________\ntests/test_pricing_shipping_cost.py:21: in test_rounding_to_two_decimal_places\n    assert shipping_cost(50.0, 1.0) == pytest.approx(5.5, 0.01)\nE   assert 0.0 == 5.5 ± 0.055\nE     \nE     comparison failed\nE     Obtained: 0.0\nE     Expected: 5.5 ± 0.055\n=========================== short test summary info ============================\nFAILED tests/test_pricing_shipping_cost.py::test_free_shipping_threshold_49_99\nFAILED tests/test_pricing_shipping_cost.py::test_standard_shipping_cost - ass...\nFAILED tests/test_pricing_shipping_cost.py::test_rounding_to_two_decimal_places\n3 failed, 3 passed in 0.03s\n\nRemoved:\n- test_free_shipping_threshold_49_99 (failed on the original code)\n- test_standard_shipping_cost (failed on the original code)\n- test_rounding_to_two_decimal_places (failed on the original code)\n\nStatic checks passed: 3 test(s).\n\nOriginal code, run 1:\n...                                                                      [100%]\n3 passed in 0.01s\n\nOriginal code, run 2 (different hash seed):\n...                                                                      [100%]\n3 passed in 0.01s",
+      "generationMs": 187423,
+      "verificationMs": 4285
+    },
+    {
+      "verdict": "weak",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "Only 3 of 5 planted bugs were caught (60%). The minimum is 70%.",
+        "2 survived. Some may behave the same as the original, so check them before adding tests."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15
+        ]
+      },
+      "mutation": {
+        "generated": 5,
+        "notSelected": 0,
+        "killed": 3,
+        "survived": 2,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 5,
+        "score": 60,
+        "mutants": [
+          {
+            "operator": "comparison",
+            "description": "< → <=",
+            "line": 8,
+            "original": "if value < low:",
+            "mutated": "if value <= low:",
+            "id": 1,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 504.4669270000886
+          },
+          {
+            "operator": "return",
+            "description": "low → None",
+            "line": 9,
+            "original": "return low",
+            "mutated": "return None",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_clamp_value_below_low",
+            "detail": "assert None == 1.0\n +  where None = clamp(0.5, 1.0, 2.0)",
+            "durationMs": 580.8309420000296
+          },
+          {
+            "operator": "comparison",
+            "description": "> → >=",
+            "line": 10,
+            "original": "if value > high:",
+            "mutated": "if value >= high:",
+            "id": 3,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 488.9440959999338
+          },
+          {
+            "operator": "return",
+            "description": "high → None",
+            "line": 11,
+            "original": "return high",
+            "mutated": "return None",
+            "id": 4,
+            "status": "killed",
+            "killedBy": "test_clamp_value_above_high",
+            "detail": "assert None == 2.0\n +  where None = clamp(2.5, 0.0, 2.0)",
+            "durationMs": 556.6437689999584
+          },
+          {
+            "operator": "return",
+            "description": "value → None",
+            "line": 12,
+            "original": "return value",
+            "mutated": "return None",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_clamp_value_at_low",
+            "detail": "assert None == 1.0\n +  where None = clamp(1.0, 1.0, 2.0)",
+            "durationMs": 402.59096800000407
+          }
+        ]
+      },
+      "dropped": [],
+      "repaired": false,
+      "firstRun": {
+        "passed": 6,
+        "total": 6
+      },
+      "file": "shopkit/validation.py",
+      "qualname": "clamp",
+      "functionHash": "0288a332332cab60",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_validation_clamp.py",
+      "code": "import pytest\nfrom shopkit.validation import clamp\n\n\ndef test_clamp_value_below_low():\n    assert clamp(0.5, 1.0, 2.0) == 1.0\n\n\ndef test_clamp_value_at_low():\n    assert clamp(1.0, 1.0, 2.0) == 1.0\n\n\ndef test_clamp_value_above_low():\n    assert clamp(1.5, 1.0, 2.0) == 1.5\n\n\ndef test_clamp_value_below_high():\n    assert clamp(1.5, 0.0, 2.0) == 1.5\n\n\ndef test_clamp_value_at_high():\n    assert clamp(2.0, 0.0, 2.0) == 2.0\n\n\ndef test_clamp_value_above_high():\n    assert clamp(2.5, 0.0, 2.0) == 2.0\n",
+      "tests": [
+        "test_clamp_value_below_low",
+        "test_clamp_value_at_low",
+        "test_clamp_value_above_low",
+        "test_clamp_value_below_high",
+        "test_clamp_value_at_high",
+        "test_clamp_value_above_high"
+      ],
+      "log": "Static checks passed: 6 test(s).\n\nOriginal code, run 1:\n......                                                                   [100%]\n6 passed in 0.02s\n\nOriginal code, run 2 (different hash seed):\n......                                                                   [100%]\n6 passed in 0.01s",
+      "generationMs": 61182,
+      "verificationMs": 2395
+    },
+    {
+      "verdict": "weak",
+      "reasons": [
+        "All kept tests pass on the original code, twice.",
+        "Coverage of this function rises from 0% to 100%.",
+        "Only 5 of 9 planted bugs were caught (55.6%). The minimum is 70%.",
+        "4 survived. Some may behave the same as the original, so check them before adding tests.",
+        "Removed 2 test(s) or check(s) that were wrong or checked nothing: test_sku_not_dash, assert not is_valid_sku('ABC-1234'); test_digits_not_digit, assert not is_valid_sku('ABC-1234')."
+      ],
+      "coverage": {
+        "before": 0,
+        "after": 100,
+        "newlyCovered": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "stillMissing": [],
+        "fileLines": [
+          3,
+          6,
+          15,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "mutation": {
+        "generated": 9,
+        "notSelected": 0,
+        "killed": 5,
+        "survived": 4,
+        "timedOut": 0,
+        "invalid": 0,
+        "valid": 9,
+        "score": 55.6,
+        "mutants": [
+          {
+            "operator": "boolean",
+            "description": "or → and",
+            "line": 17,
+            "original": "if len(sku) != 8 or sku[3] != \"-\":",
+            "mutated": "if len(sku) != 8 and sku[3] != '-':",
+            "id": 1,
+            "status": "killed",
+            "killedBy": "test_len_sku_not_8",
+            "detail": "AssertionError: assert not True\n +  where True = is_valid_sku('ABC-12345')",
+            "durationMs": 539.5461890000151
+          },
+          {
+            "operator": "comparison",
+            "description": "!= → ==",
+            "line": 17,
+            "original": "if len(sku) != 8 or sku[3] != \"-\":",
+            "mutated": "if len(sku) == 8 or sku[3] != \"-\":",
+            "id": 2,
+            "status": "killed",
+            "killedBy": "test_len_sku_not_8",
+            "detail": "AssertionError: assert not True\n +  where True = is_valid_sku('ABC-12345')",
+            "durationMs": 541.8243539999239
+          },
+          {
+            "operator": "boundary",
+            "description": "8 → 9",
+            "line": 17,
+            "original": "if len(sku) != 8 or sku[3] != \"-\":",
+            "mutated": "if len(sku) != 9 or sku[3] != \"-\":",
+            "id": 3,
+            "status": "killed",
+            "killedBy": "test_len_sku_not_8",
+            "detail": "AssertionError: assert not True\n +  where True = is_valid_sku('ABC-12345')",
+            "durationMs": 529.6689860000042
+          },
+          {
+            "operator": "comparison",
+            "description": "!= → ==",
+            "line": 17,
+            "original": "if len(sku) != 8 or sku[3] != \"-\":",
+            "mutated": "if len(sku) != 8 or sku[3] == '-':",
+            "id": 4,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 478.8293940000003
+          },
+          {
+            "operator": "return",
+            "description": "False → True",
+            "line": 18,
+            "original": "return False",
+            "mutated": "return True",
+            "id": 5,
+            "status": "killed",
+            "killedBy": "test_len_sku_not_8",
+            "detail": "AssertionError: assert not True\n +  where True = is_valid_sku('ABC-12345')",
+            "durationMs": 655.7091919999802
+          },
+          {
+            "operator": "boundary",
+            "description": "3 → 4",
+            "line": 19,
+            "original": "letters, digits = sku[:3], sku[4:]",
+            "mutated": "letters, digits = sku[:4], sku[4:]",
+            "id": 6,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 551.6736249999376
+          },
+          {
+            "operator": "boundary",
+            "description": "4 → 5",
+            "line": 19,
+            "original": "letters, digits = sku[:3], sku[4:]",
+            "mutated": "letters, digits = sku[:3], sku[5:]",
+            "id": 7,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 521.5743850000435
+          },
+          {
+            "operator": "return",
+            "description": "letters.isalpha() and letters.isupper()… → None",
+            "line": 20,
+            "original": "return letters.isalpha() and letters.isupper() and digits.isdigit()",
+            "mutated": "return None",
+            "id": 8,
+            "status": "survived",
+            "killedBy": null,
+            "detail": null,
+            "durationMs": 500.0971089999657
+          },
+          {
+            "operator": "boolean",
+            "description": "and → or",
+            "line": 20,
+            "original": "return letters.isalpha() and letters.isupper() and digits.isdigit()",
+            "mutated": "return letters.isalpha() or letters.isupper() or digits.isdigit()",
+            "id": 9,
+            "status": "killed",
+            "killedBy": "test_letters_not_alpha",
+            "detail": "AssertionError: assert not True\n +  where True = is_valid_sku('abc-1234')",
+            "durationMs": 379.92244999995455
+          }
+        ]
+      },
+      "dropped": [
+        {
+          "name": "test_sku_not_dash, assert not is_valid_sku('ABC-1234')",
+          "reason": "failed on the original code"
+        },
+        {
+          "name": "test_digits_not_digit, assert not is_valid_sku('ABC-1234')",
+          "reason": "failed on the original code"
+        }
+      ],
+      "repaired": true,
+      "firstRun": {
+        "passed": 2,
+        "total": 5
+      },
+      "file": "shopkit/validation.py",
+      "qualname": "is_valid_sku",
+      "functionHash": "2bd023ad044fb02c",
+      "source": "Ollama · qwen2.5-coder:3b",
+      "testFile": "tests/test_validation_is_valid_sku.py",
+      "code": "import pytest\nfrom shopkit.validation import is_valid_sku\n\n\ndef test_len_sku_not_8():\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123456')\n    assert not is_valid_sku('ABC-1234567')\n    assert not is_valid_sku('ABC-123456789')\n\n\ndef test_sku_not_dash():\n    assert not is_valid_sku('ABC1234')\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123456')\n\n\ndef test_letters_not_alpha():\n    assert not is_valid_sku('abc-1234')\n    assert not is_valid_sku('123-1234')\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123456')\n\n\ndef test_letters_not_upper():\n    assert not is_valid_sku('abc-1234')\n    assert not is_valid_sku('ABC1234')\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123456')\n\n\ndef test_digits_not_digit():\n    assert not is_valid_sku('ABC-12345')\n    assert not is_valid_sku('ABC-123456')\n    assert not is_valid_sku('ABC-1234567')\n",
+      "tests": [
+        "test_len_sku_not_8",
+        "test_sku_not_dash",
+        "test_letters_not_alpha",
+        "test_letters_not_upper",
+        "test_digits_not_digit"
+      ],
+      "log": "Static checks passed: 5 test(s).\n\nOriginal code, run 1:\n.F.FF                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_sku_not_dash _______________________________\ntests/test_validation_is_valid_sku.py:13: in test_sku_not_dash\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_letters_not_upper ____________________________\ntests/test_validation_is_valid_sku.py:28: in test_letters_not_upper\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_digits_not_digit _____________________________\ntests/test_validation_is_valid_sku.py:34: in test_digits_not_digit\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n=========================== short test summary info ============================\nFAILED tests/test_validation_is_valid_sku.py::test_sku_not_dash - AssertionEr...\nFAILED tests/test_validation_is_valid_sku.py::test_letters_not_upper - Assert...\nFAILED tests/test_validation_is_valid_sku.py::test_digits_not_digit - Asserti...\n3 failed, 2 passed in 0.03s\n\nA repaired test file was requested and is validated from scratch.\n\nStatic checks passed: 5 test(s).\n\nOriginal code, run 1:\n.F..F                                                                    [100%]\n=================================== FAILURES ===================================\n______________________________ test_sku_not_dash _______________________________\ntests/test_validation_is_valid_sku.py:13: in test_sku_not_dash\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n____________________________ test_digits_not_digit _____________________________\ntests/test_validation_is_valid_sku.py:34: in test_digits_not_digit\n    assert not is_valid_sku('ABC-1234')\nE   AssertionError: assert not True\nE    +  where True = is_valid_sku('ABC-1234')\n=========================== short test summary info ============================\nFAILED tests/test_validation_is_valid_sku.py::test_sku_not_dash - AssertionEr...\nFAILED tests/test_validation_is_valid_sku.py::test_digits_not_digit - Asserti...\n2 failed, 3 passed in 0.03s\n\nRemoved:\n- test_sku_not_dash, assert not is_valid_sku('ABC-1234') (failed on the original code)\n- test_digits_not_digit, assert not is_valid_sku('ABC-1234') (failed on the original code)\n\nStatic checks passed: 5 test(s).\n\nOriginal code, run 1:\n.....                                                                    [100%]\n5 passed in 0.02s\n\nOriginal code, run 2 (different hash seed):\n.....                                                                    [100%]\n5 passed in 0.02s",
+      "generationMs": 241231,
+      "verificationMs": 4713
+    }
+  ],
+  "unanswered": []
+}
