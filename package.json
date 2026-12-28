@@ -1,6 +1,6 @@
 {
-  "name": "testforge",
-  "displayName": "TestForge",
+  "name": "testforge-python",
+  "displayName": "TestForge Python",
   "description": "Generates pytest tests with a local Ollama model, then proves they work: each one must pass, add coverage and catch planted bugs.",
   "version": "0.3.0",
   "publisher": "NovrelyaClara",
